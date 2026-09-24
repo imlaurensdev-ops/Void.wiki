@@ -1,20 +1,67 @@
-# Why `std`
+# `std` - Standard
 
-`std` is used for 'Standard'. `io`, I/O Stream (iostream), is used for prints. Not very usefull, I know. But other folders are important.
+`std` contains the standard utilities provided by Void.
+
+It provides functionality that is commonly needed when working with Void programs, such as program creation, execution, and I/O.
 
 ## `void`
 
-This is used for creating programs. To create a program:
+`void` provides the program abstraction.
 
-`local program = void.program.new(<name>)`
+Instead of having execution logic directly tied to a Roblox Script, you can define a program with an explicit entry point and execute it through Void.
 
-and to bind:
+### Creating a program
 
-`program:bind(main)`
+```lua
+local program = void.program.new("MyProgram")
 
-[NOTE: You need to create the function `main`, otherwise it won't work]
+program:bind(main)
+```
 
-You can only use functions.
+`bind()` assigns the program's entry point.
+
+The function passed to `bind()` is called when the program is executed.
+
+```lua
+local function main()
+    print("Hello, world!")
+end
+```
+
+A program can only have functions bound to it.
+
+## `exe`
+
+`exe` is responsible for executing functions and programs.
+
+Void provides two execution methods:
+
+### Function execution
+
+```lua
+exe.def.exe(function()
+    print("Hello, world!")
+end)
+```
+
+`exe.def.exe()` executes a function directly.
+
+### Program execution
+
+```lua
+exe.vdef.exe(program)
+```
+
+`exe.vdef.exe()` executes a Void program and calls its bound entry point.
+
+The distinction allows Void to treat a single function and a complete program as separate executable units.
+
+## Why use this?
+
+Void's program model provides an explicit boundary between **defining** a program and **executing** it.
+
+This makes execution predictable and gives Void a foundation for managing larger systems built from multiple programs.
+
 
 ## `exe`
 
